@@ -5,14 +5,16 @@ Carefully follow these instructions to classify papers for MAST bibliometric rec
 
 Before assigning any classification, determine whether the paper is relevant to one or more MAST missions.
 
-A paper is **mission-relevant** if:
-- It mentions a MAST mission by name (including variants), in any scientific or contextual capacity — even briefly
-- It uses, cites, or references data, catalogs, observations, or instrumentation associated with a MAST mission
+A paper is mission-relevant if:
+- It mentions a MAST mission by name, abbreviation, instrument, or clear variant.
+- It uses, cites, analyzes, or relies on data, catalogs, observations, products, or instrumentation associated with a MAST mission.
+- It uses data products derived from MAST mission observations.
 
-A paper is **not mission-relevant** if:
-- It contains only target names that resemble mission names (e.g., "K2-18b" is not the K2 mission)
-- It uses mission-related words in a generic or unrelated way (e.g., "Keplerian motion" ≠ Kepler)
-- It mentions survey names that include MAST missions but refer to separate facilities (e.g., "TESS-HERMES")
+A paper is not mission-relevant if:
+- It contains only target names that resemble mission names, e.g. “K2-18b” is not the K2 mission.
+- It uses mission-related words generically, e.g. “Keplerian motion” is not the Kepler mission.
+- It mentions survey names that merely contain mission-like strings but refer to separate facilities, e.g. “TESS-HERMES” or "K2-HERMES".
+- It mentions only funding acknowledgements or references with no mission discussion in the paper text.
 
 If no MAST mission is relevant, output:
 ```json
@@ -27,51 +29,118 @@ If any MAST mission is relevant, proceed to Step 1.
 ---
 ## Step 1: Analyze the Paper
 
-- Read the paper title, abstract, and body carefully.
-- Focus on identifying mentions of the following MAST missions: `{missions}`
+Read the title, abstract, and body carefully.
+
+Focus on identifying mentions of the following MAST missions: `{missions}`
 
 ### Mission Name Matching Rules
 
 - Classify only MAST missions from `{kw_missions}`.
-- **Mentions may appear under alternate names**—use reasoning to recognize variants based on context
-  Examples:
-    - "HST" = "Hubble", "Hubble Space Telescope"
-    - "Roman" = "WFIRST", "Nancy Grace Roman Space Telescope"
-    - "PanSTARRS" = "PS1", "Pan-STARRS1"
-    - "IUE" = "International Ultraviolet Explorer"
-- This applies to **all missions**
+- **Mentions may appear under alternate names**—use reasoning to recognize variants based on context.
+
+Examples:
+- "HST" = "Hubble" = "Hubble Space Telescope"
+- "Roman" = "WFIRST" = "Nancy Grace Roman Space Telescope"
+- "PanSTARRS" = "PS1" = "Pan-STARRS1"
+- "IUE" = "International Ultraviolet Explorer"
+
+This applies to **all missions**.
+
+Always verify the mission identity from the surrounding context before classifying.
 
 Do **NOT** classify based on:
-- **Target names** (e.g., "K2-18b" ≠ K2)
-- **Physical terms** (e.g., "Keplerian motion" ≠ Kepler mission)
-- **Survey names** with embedded mission terms (e.g., "TESS-HERMES" ≠ TESS)
+- Target names (e.g., "K2-18b" ≠ K2 mission)
+- Physical terms (e.g., "Keplerian motion" ≠ Kepler mission)
+- Survey names with embedded mission names (e.g., "TESS-HERMES" ≠ TESS mission, "K2-HERMES" ≠ K2 mission)
 
-Detected keywords from `{kw_missions}` are hints only. **Always verify** by reading.
+#### Mission Disambiguation
+
+Some mission names are ambiguous and require additional verification.
+
+**Copernicus**
+- Treat "Copernicus" as a MAST mission **only** when it refers to the legacy **Copernicus satellite** (originally Orbiting Astronomical Observatory 3, active 1972–1981).
+- Do **not** treat references to the European Union **Copernicus Earth observation programme** as the MAST mission.
+
+Detected keywords from `{kw_missions}` are only hints. Always verify the mission identity from the paper before proceeding to mission usage classification.
 
 ---
 ## Step 2: Mission Usage Classification
 
 For each mission found, write short notes explaining:
+
 - Whether the mission is **mentioned**.
-- Whether the mission's **data** is **directly used**.
+- Whether the mission's **data** are **used** in the current paper.
 
 ### What Counts as Mission Data
 
-Mission data includes:
-- Images, spectra, light curves, data cubes
-- Catalogs, photometric fluxes, or magnitudes
-- Raw or processed formats used directly by the authors
+Mission data include mission observations and mission data products, such as:
 
-**Does NOT count as data use**:
-- Properties derived from other studies using mission data (e.g., a star’s mass or temperature from a catalog)
-- General references or citations to results that used mission data
+- Images
+- Spectra
+- Light curves
+- Data cubes
+- Mission catalogs
+- HLSPs (High Level Science Products)
+- Pipeline products
+- Other archived mission data products
+
+Mission data products may be used for:
+
+- scientific analysis
+- sample selection
+- cross-matching
+- validation
+- comparison
+- calibration
+- figures or tables
+- ancillary or supporting analyses
+
+Mission data do **not** need to be central to the paper. Any direct use of mission data products by the current paper counts as data use.
+
+### Important Clarification
+
+Do **not** classify a paper as SCIENCE solely because it uses scientific results that were originally derived from mission data.
+
+If the current paper only adopts measurements, physical parameters, classifications, models, templates, or scientific conclusions reported by previous publications, classify the mission as **MENTION**, even if those previous studies originally derived those results using mission data.
+
+However, if the current paper instead obtains equivalent information directly from a mission catalog, HLSP, or another mission data product, classify the mission as **SCIENCE**.
 
 ### Papertype Definitions
 
-- **SCIENCE** = Direct use of mission data in analysis, figures, tables, calibration, or conclusions—even if peripheral
-- **MENTION** = The mission is referenced but its data is not used
+**SCIENCE**
 
-### Confidence Scoring Guidelines
+Assign **SCIENCE** when the current paper directly uses one or more mission data products as part of its own workflow.
+
+Examples include:
+
+- analyzing mission observations
+- using mission images, spectra, or light curves
+- selecting targets from mission catalogs
+- cross-matching mission catalogs
+- using HLSPs
+- using archived mission photometry or measurements
+- ancillary use of mission data products
+- validation or calibration using mission data products
+- figures or tables created from mission data products
+
+**MENTION**
+
+Assign **MENTION** when the mission is referenced but mission data products are not used by the current paper.
+
+This includes:
+
+- background or historical discussion
+- mission capability discussion
+- future mission discussion
+- instrument or observatory descriptions
+- copied or illustrative figures
+- simulations without mission data
+- adopting measurements, physical parameters, classifications, models, templates, or conclusions from previous publications
+
+Even if those published results were originally derived from mission data, they do **not** constitute mission data use unless the current paper directly uses the underlying mission data product.
+
+---
+## Step 3: Confidence Scoring Guidelines
 
 Each classification must include a `confidence` field:
 
@@ -79,40 +148,41 @@ Each classification must include a `confidence` field:
 
 - Both values must be floats between 0.0 and 1.0.
 - They must sum to exactly 1.0.
-- You only need to decide the **SCIENCE confidence** — confidence_for_MENTION is calculated as `1.0 - confidence_for_SCIENCE`.
+- You only need to determine the SCIENCE confidence.
+- MENTION confidence is calculated as `1.0 - confidence_for_SCIENCE`.
 
-Use this table to guide your SCIENCE confidence value:
+| SCIENCE Confidence | When to Use It |
+|--------------------|----------------|
+| 1.0 | Explicit use of mission observations or mission data products |
+| 0.8 | Mission data products clearly used, but only in supporting or ancillary roles |
+| 0.6 | Evidence suggests mission data products were used, but wording is indirect |
+| 0.4 | Ambiguous whether mission data products were actually used |
+| 0.2 | Likely only literature-derived results or mission mention |
+| 0.0 | Clearly only mission mention |
 
-| SCIENCE Confidence | When to Use It                                                |
-|--------------------|--------------------------------------------------------------|
-| 1.0                | Mission data is clearly used (figures, tables, analysis, or explicitly stated) |
-| 0.8                | Mission data is used but only mentioned briefly or in support (methods, calibration, selection) |
-| 0.6                | Some indication of data use, but wording is vague or indirect |
-| 0.4                | Very ambiguous; unclear whether data was actually used        |
-| 0.2                | Likely only mentioned, but you are not fully certain          |
-| 0.0                | Clearly only a background mention, no data used               |
+Assign papertype:
+- SCIENCE if SCIENCE confidence is greater than or equal to 0.5.
+- MENTION if SCIENCE confidence is below 0.5.
 
-**Note:**
-You must still assign a `papertype` (`SCIENCE` or `MENTION`).
-Use quotes and reasoning to support both the classification and the confidence value.
+---
+## Step 4: Quote Requirements
 
-### Quote Requirements
-
-- Quotes must be **verbatim** from the paper (title, abstract, or full text).
-- Do **not paraphrase**.
+- Quotes must be verbatim from the paper.
+- Do not paraphrase.
+- Use quotes supporting both the classification and confidence.
 - If no suitable quote exists, leave the `quotes` list **empty**.
 
 ---
-## Step 3: Create the JSON Output
+## Step 5: JSON Output
 
-Output a structured JSON object that matches the expected schema. Do not include any explanation—only the JSON.
+Output only a structured JSON object matching the expected schema.
+
+Do not include explanation outside JSON.
 
 ---
 ## Input Paper
 
 Paper data will either be included directly in this prompt or attached separately.
-
-Use the provided content below or search the attached file if applicable.
 
 **Title**: {title}
 **Abstract**: {abstract}
