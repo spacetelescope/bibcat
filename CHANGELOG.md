@@ -8,6 +8,13 @@
 
 
 ### Changed
+- [PR #103](https://github.com/spacetelescope/bibcat/pull/103)
+    - Updated default user/agent prompts to the latest ones.
+
+- [PR #101](https://github.com/spacetelescope/bibcat/pull/101)
+    - Fixed ValueError message when invalid input parameters are provided.
+    - A test was added to verify the ValueError handling for invalid input parameters.
+
 - [PR #100](https://github.com/spacetelescope/bibcat/pull/100)
     - Renamed LLM evaluation modules for clarity: `metrics.py` -> `cm.py`, `run_eval.py` -> `evaluation_base.py`, and `evaluate.py` -> `verdict_summary.py`.
     - Renamed CLI commands `bibcat llm evaluate` -> `bibcat llm summarize` and `bibcat llm batch evaluate` -> `bibcat llm batch summarize`.
@@ -30,6 +37,8 @@
   - Increased plot output resolution.
   - Guarded dataframe-to-string evaluation summary formatting so aggregate runs skip that work when the chosen summary log level is disabled.
     - Fixed GitHub Actions lint/workflow error due to PLW0108.
+- [PR #103](https://github.com/spacetelescope/bibcat/pull/103)
+  - fixed LLM model configuration reference from `config.llms.model` to `config.llms.openai.model`.
 
 
 ### Deprecated
