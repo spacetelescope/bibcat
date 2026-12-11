@@ -546,6 +546,7 @@ def evaluate_multiple_llm_runs(
         per_run_metrics.append(metrics)
 
     return {
+        "model": config.llms.openai.model,
         "missions": normalized_missions,
         "n_runs": n_runs,
         "run_coverage": compute_run_coverage(bibcodes, llm_runs_data, n_runs, set(source_lookup)),
